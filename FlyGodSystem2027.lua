@@ -344,10 +344,10 @@ local function makeToggleCard(order, title, subtitle, accentColor)
 	return card, setVisual, subLbl
 end
 
-local flyBtn, setFlyVisual, flySub = makeToggleCard(1, "Fly Modu", "Devre dışı", THEME.Green)
-local boostBtn, setBoostVisual, boostSub = makeToggleCard(2, "Turbo Boost", "Sol Shift ile aktif", THEME.Gold)
-local godBtn, setGodVisual, godSub = makeToggleCard(3, "God Mode", "Hasar koruması kapalı", THEME.Red)
-local noclipBtn, setNoclipVisual, noclipSub = makeToggleCard(4, "Noclip", "Duvarlardan geçiş kapalı", THEME.Ice)
+local flyBtn, setFlyVisual, flySub = makeToggleCard(1, "Fly Mode: Active", "Fly Mode: Deactive", THEME.Green)
+local boostBtn, setBoostVisual, boostSub = makeToggleCard(2, "Turbo Boost", "Active With Left Shift", THEME.Gold)
+local godBtn, setGodVisual, godSub = makeToggleCard(3, "God Mode", "Damage Protection: Active", THEME.Red)
+local noclipBtn, setNoclipVisual, noclipSub = makeToggleCard(4, "Noclip", "Pass Through Walls: OFF", THEME.Ice)
 
 local function bindPressAnimation(btn)
 	local scale = Instance.new("UIScale")
@@ -381,7 +381,7 @@ local speedTitle = Instance.new("TextLabel", speedCard)
 speedTitle.Size = UDim2.new(0.5, 0, 0, 20)
 speedTitle.Position = UDim2.new(0, 14, 0, 10)
 speedTitle.BackgroundTransparency = 1
-speedTitle.Text = "Uçuş Hızı"
+speedTitle.Text = "Fly Speed"
 speedTitle.Font = Enum.Font.GothamBold
 speedTitle.TextColor3 = THEME.Text
 speedTitle.TextSize = 12
@@ -470,7 +470,7 @@ local animHeader = Instance.new("TextLabel", animCard)
 animHeader.Size = UDim2.new(1, -28, 0, 18)
 animHeader.Position = UDim2.new(0, 14, 0, 8)
 animHeader.BackgroundTransparency = 1
-animHeader.Text = "R15 Anim ID (R6 otomatik)"
+animHeader.Text = "R15 Anim ID (R6 Auto)"
 animHeader.Font = Enum.Font.GothamBold
 animHeader.TextColor3 = THEME.Muted
 animHeader.TextSize = 10
@@ -526,9 +526,9 @@ local function makeAnimRow(labelText, yPos, placeholder, initialValue)
 	return box
 end
 
-local idleAnimBox = makeAnimRow("IDLE", 28, "Anim ID veya rbxassetid://", CONFIG.AnimIdle)
-local flyAnimBox = makeAnimRow("FLY", 62, "Anim ID veya rbxassetid://", CONFIG.AnimFly)
-local boostAnimBox = makeAnimRow("BOOST", 96, "Anim ID veya rbxassetid://", CONFIG.AnimBoost)
+local idleAnimBox = makeAnimRow("Idle", 28, "Anim ID veya rbxassetid://", CONFIG.AnimIdle)
+local flyAnimBox = makeAnimRow("Fly", 62, "Anim ID veya rbxassetid://", CONFIG.AnimFly)
+local boostAnimBox = makeAnimRow("Boost", 96, "Anim ID veya rbxassetid://", CONFIG.AnimBoost)
 
 local statusPill = Instance.new("Frame", content)
 statusPill.LayoutOrder = 7
@@ -554,7 +554,7 @@ statusLabel.Size = UDim2.new(1, -32, 1, 0)
 statusLabel.Position = UDim2.new(0, 28, 0, 0)
 statusLabel.BackgroundTransparency = 1
 statusLabel.ZIndex = 3
-statusLabel.Text = "NDS Fall & Anti-Fling: AKTİF"
+statusLabel.Text = "NDS Anti-Fall & Anti-Fling: ACTIVE"
 statusLabel.Font = Enum.Font.GothamBold
 statusLabel.TextColor3 = THEME.Green
 statusLabel.TextSize = 11
@@ -595,7 +595,7 @@ end
 
 local function updateNoclipVisual()
 	setNoclipVisual(noclipEnabled)
-	noclipSub.Text = noclipEnabled and "Duvarlardan geçiş aktif" or "Duvarlardan geçiş kapalı"
+	noclipSub.Text = noclipEnabled and "Pass Through Walls: ON" or "Pass Through Walls: OFF"
 end
 
 local function setNoclip(state)
@@ -981,7 +981,7 @@ boostAnimBox.FocusLost:Connect(refreshAnimFromBoxes)
 local function updateBoostVisual()
 	local active = isBoosting and isFlying
 	setBoostVisual(active)
-	boostSub.Text = active and "Turbo aktif!" or "Sol Shift ile aktif"
+	boostSub.Text = active and "Turbo Active!" or "Active With Left Shift"
 	updateVisualState(false)
 end
 
@@ -1012,7 +1012,7 @@ end
 godBtn.MouseButton1Click:Connect(function()
 	godEnabled = not godEnabled
 	setGodVisual(godEnabled)
-	godSub.Text = godEnabled and "Hasar koruması aktif" or "Hasar koruması kapalı"
+	godSub.Text = godEnabled and "Damage Protect: ON" or "Damage Protection: OFF kapalı"
 
 	if godEnabled then
 		if player.Character then applyNDSProtection(player.Character) end
@@ -1056,7 +1056,7 @@ end)
 flyBtn.MouseButton1Click:Connect(function()
 	isFlying = not isFlying
 	setFlyVisual(isFlying)
-	flySub.Text = isFlying and "Uçuş aktif" or "Devre dışı"
+	flySub.Text = isFlying and "Fly Active" or "Fly Deactive"
 	updateBoostVisual()
 
 	local char = player.Character
@@ -1165,7 +1165,7 @@ player.CharacterAdded:Connect(function(char)
 	stopFlyAnimations()
 	clearVisuals()
 	setFlyVisual(false)
-	flySub.Text = "Devre dışı"
+	flySub.Text = "Deactive"
 	updateBoostVisual()
 	if noclipEnabled then
 		setNoclip(true)
